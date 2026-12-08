@@ -12,7 +12,7 @@ The bot speaks the `agent-fun/replay/v2` protocol: it answers the `hello` handsh
 
 **Surge entries.** A curve becomes a buy when its recent tape shows accelerating buy pressure: at least 3 SOL of net inflow over the last 60 slots, at least 8 distinct buyers, price up 12–60% inside the window, sitting at 97% of its window high and at its 500-slot high, with real SOL reserves growing at least 30% over the window. Fresh launches are refused (minimum age 800 slots) and so are curves whose creator has sold.
 
-**Pyramiding.** The first buy is small (0.05 SOL). While the surge signal still holds and the price is at or above the last buy, the bot adds up to 0.4 SOL per add to a 4 SOL per-position cap — false starts cost little, runners get size. Every buy respects the 1%-of-real-reserve size cap and the 5-open-position cap.
+**Pyramiding.** The first buy is small (0.02 SOL). While the surge signal still holds and the price is at or above the last buy, the bot adds up to 0.4 SOL per add to a 4 SOL per-position cap — false starts cost little, runners get size. Every buy respects the 1%-of-real-reserve size cap and the 5-open-position cap.
 
 **Exits.** A position is sold whole on a 10% stop loss, a trailing stop (armed at +5%, exits on a 20% pullback from the peak), a 1500-slot max hold, a creator dump of 0.5 SOL, or a single sell of 2 SOL or more. There is no fixed take-profit, so genuine runners are allowed to run; curves near completion (real SOL ≥ 60) are ridden past the time and trail exits because migration usually pays.
 
@@ -24,7 +24,7 @@ The bot speaks the `agent-fun/replay/v2` protocol: it answers the `hello` handsh
 node cli/makefun.mjs grade-local --kit <kit-dir> --bot . --driver process --worktree
 ```
 
-Dev-window result for the submitted commit: **net PnL +0.66 SOL** (return +6.6%, max drawdown 5.8%), 254 fills over 100 coins, 109 round trips, guardrails met. House baselines on the same window: sniper −0.49 SOL, reversion −3.95 SOL, momentum fails the drawdown guardrail.
+Dev-window result for the submitted commit: **net PnL +0.69 SOL** (return +6.9%, max drawdown 5.5%), 254 fills over 100 coins, 109 round trips, guardrails met. House baselines on the same window: sniper −0.49 SOL, reversion −3.95 SOL, momentum fails the drawdown guardrail.
 
 ## Run it
 

@@ -56,8 +56,9 @@ const CFG = {
   dipMinRealSol: 5,
   dipFlowTrades: 8,
   dipMinBuys: 4,
-  // Sizing (SOL).
-  firstBuySol: 0.05,
+  // Sizing (SOL). Small first buys keep the bleed per false start low; the
+  // pyramid adds do the sizing into strength, up to the stake cap.
+  firstBuySol: 0.02,
   addBuySol: 0.4,
   maxStakeSol: 4.0,
   dipBuySol: 0.1,
